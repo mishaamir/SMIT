@@ -144,16 +144,7 @@ button {
     margin: 0 2px 20px;
 }
 
-.help-icon {
-    width: 25px;
-    height: 25px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    color: var(--purple);
-    background: #e4e0ff;
-    margin-bottom: 11px;
-}
+
 
 .help-card strong {
     font-size: 11px;
