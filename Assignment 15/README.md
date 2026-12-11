@@ -142,19 +142,25 @@ A student token receives HTTP 403 on admin-only routes.
 - Multer uses memory storage and accepts only JPG/JPEG/PNG up to 2 MB.
 - Secrets are stored in `.env`, which is ignored by Git.
 
-## 9. Postman screenshots
+## 9. NodeMailer & Cloudinary Integration
 
-Capture screenshots of:
-1. Successful registration (201).
-2. Successful login (200).
-3. Own profile with Bearer token (200).
-4. Missing token on profile route (401).
-5. Student token on admin route (403).
-6. Invalid email/password validation (400).
-7. Duplicate registration (409).
-8. Unsupported image type (400).
-9. Image over 2 MB (413).
-10. Sixth login request in the 15-minute window (429).
+NodeMailer Email Testing
+
+Verify the following email functionality:
+
+Successful student registration with welcome email.
+Welcome email received at the registered email address.
+SMTP configuration working correctly.
+Cloudinary Image Upload Testing
+
+Verify the following image upload functionality:
+
+Successful profile picture upload.
+Uploaded image stored in Cloudinary.
+Image URL saved in MongoDB.
+Uploaded profile picture displayed on student profile.
+Unsupported image format rejected (400).
+Image larger than 2 MB rejected (413).
 
 ## 10. Notes
 
