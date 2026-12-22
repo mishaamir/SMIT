@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "CampusFlow - Assignment 16 Secure Account & Password Recovery",
+    "description": "Tests the required Assignment 16 endpoints. Select a local image file for the profileImage form-data field. Copy tokens from the configured test email into the verifyToken and resetToken variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "testEmail", "value": "student@example.com" },
+    { "key": "testPassword", "value": "StrongPass123!" },
+    { "key": "newPassword", "value": "NewStrongPass123!" },
+    { "key": "verifyToken", "value": "paste-token-from-verification-email" },
+    { "key": "resetToken", "value": "paste-token-from-reset-email" }
+  ],
+  "item": [
+    {
+      "name": "1 - Register (multipart/form-data)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "Ayesha Khan", "type": "text" },
+            { "key": "email", "value": "{{testEmail}}", "type": "text" },
+            { "key": "course", "value": "BS Software Engineering", "type": "text" },
+            { "key": "password", "value": "{{testPassword}}", "type": "text" },
+            { "key": "profileImage", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "2 - Verify email",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/verify/{{verifyToken}}" }
+    },
+    {
+      "name": "3 - Login (after verification)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "4 - Forgot password",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{testEmail}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/auth/forgot-password"
+      }
+    },
+    {
+      "name": "5 - Reset password",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"newPassword\": \"{{newPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/auth/reset-password/{{resetToken}}"
+      }
+    },
+    {
+      "name": "6 - Login with new password",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{newPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    }
+  ]
+}
