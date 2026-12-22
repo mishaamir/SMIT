@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassConnect | Real-Time Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-card">
+                <div class="brand-mark">C</div>
+                <p class="eyebrow">YOUR CLASSROOM, CONNECTED</p>
+                <h1>Welcome to <span>ClassConnect</span></h1>
+                <p class="welcome-text">
+                    Join your class room and start conversations in real time.
+                    Your chat history will always be here.
+                </p>
+
+                <form id="joinForm">
+                    <label for="username">Your name</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        maxlength="30"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <label for="room">Choose your room</label>
+                    <select id="room">
+                        <option value="Class A">Class A</option>
+                        <option value="Class B">Class B</option>
+                    </select>
+
+                    <button type="submit" class="primary-button">
+                        Join Chat <span>→</span>
+                    </button>
+                </form>
+
+                <p class="form-error" id="formError"></p>
+                <div class="secure-note">
+                    <span class="status-dot"></span>
+                    Messages are saved securely in the database
+                </div>
+            </div>
+        </section>
+
+        <section class="chat-layout hidden" id="chatLayout">
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <div class="brand-mark small">C</div>
+                    <div>
+                        <h2>ClassConnect</h2>
+                        <p>Student community</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <p class="section-label">YOUR ROOM</p>
+                    <div class="room-card">
+                        <div class="room-icon">#</div>
+                        <div>
+                            <strong id="currentRoom">Class A</strong>
+                            <span>Live conversation</span>
+                        </div>
+                        <span class="live-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section members-section">
+                    <div class="section-heading">
+                        <p class="section-label">ONLINE MEMBERS</p>
+                        <span class="member-count" id="memberCount">0</span>
+                    </div>
+                    <ul class="online-list" id="onlineUsers"></ul>
+                    <p class="empty-members" id="emptyMembers">No other members yet.</p>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <div class="profile-card">
+                        <div class="avatar" id="userAvatar">U</div>
+                        <div class="profile-info">
+                            <strong id="profileName">User</strong>
+                            <span><i class="status-dot"></i> Online</span>
+                        </div>
+                    </div>
+                    <button class="leave-button" id="leaveButton">Leave chat</button>
+                </div>
+            </aside>
+
+            <section class="chat-panel">
+                <header class="chat-header">
+                    <div>
+                        <p class="section-label">CLASSROOM CHAT</p>
+                        <h1 id="chatTitle">Class A</h1>
+                        <p class="header-subtitle">Connect and share with your classmates.</p>
+                    </div>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        Connected
+                    </div>
+                </header>
+
+                <div class="chat-toolbar">
+                    <span><span class="history-icon">↺</span> Chat history is saved automatically</span>
+                    <span id="messageCount">0 messages</span>
+                </div>
+
+                <div class="message-tools">
+                    <input type="search" id="searchMessages" placeholder="Search messages in this room..." aria-label="Search messages">
+                    <span id="searchStatus"></span>
+                </div>
+                <div class="messages-area" id="messages">
+                    <div class="empty-chat" id="emptyChat">
+                        <div class="empty-chat-icon">✦</div>
+                        <h3>Start the conversation</h3>
+                        <p>Send the first message to your classmates.</p>
+                    </div>
+                </div>
+
+                <form class="message-form" id="chatForm">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Write a message..."
+                        maxlength="500"
+                        autocomplete="off"
+                        disabled
+                    >
+                    <span class="input-hint">Enter to send</span>
+                    <button type="submit" id="sendButton" disabled aria-label="Send message">
+                        <span>➤</span>
+                    </button>
+                </form>
+                <p class="typing-indicator" id="typingIndicator"></p>
+                <p class="chat-footer">Be kind. Keep the conversation respectful.</p>
+            </section>
+        </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
