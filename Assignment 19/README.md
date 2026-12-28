@@ -113,9 +113,3 @@ The following screenshots were supplied for this project and are included as ass
 **Session/payment status endpoint test**
 
 ![Swagger session status test](./screenshots/09-swagger-session-status-test.jpg)
-
-## Security Notes
-
-- Keep `.env` private and ensure it remains excluded by `.gitignore`.
-- Use Stripe test-mode keys and test card numbers for this assignment.
-- Do not publish real customer details or live payment credentials.
