@@ -114,8 +114,6 @@ The following screenshots were supplied for this project and are included as ass
 
 ![Swagger session status test](./screenshots/09-swagger-session-status-test.jpg)
 
-> **Evidence still to add:** The supplied screenshots do not include Stripe CLI webhook event output or Stripe Dashboard subscription details. Add those screenshots after capturing the actual test results; no placeholder or fabricated screenshots are used.
-
 ## Security Notes
 
 - Keep `.env` private and ensure it remains excluded by `.gitignore`.
