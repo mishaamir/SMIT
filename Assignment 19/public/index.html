@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitZone | Online Fitness Membership</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <strong class="logo">FitZone</strong>
+    <div><a href="#plans">Plans</a><a href="#status">Payment status</a><a href="/api-docs" target="_blank">API docs</a></div>
+  </nav>
+  <header>
+    <h1>Train your way.<br>Pay your way.</h1>
+    <p>Book a single coaching session or join the gym for a month at a time. Payments are handled securely by Stripe.</p>
+    <a class="btn light" href="#plans">See plans</a>
+  </header>
+  <main>
+    <section id="plans" class="grid">
+      <article class="card">
+        <div class="photo session"></div>
+        <h2>Personal Training Session</h2>
+        <p class="price">$15 <small>one-time</small></p>
+        <ul><li>60 minute 1-on-1 coaching</li><li>Form and technique check</li><li>Workout plan to take home</li></ul>
+        <button class="btn" data-type="session">Book Session</button>
+      </article>
+      <article class="card featured">
+        <div class="photo gym"></div>
+        <h2>Premium Gym Membership</h2>
+        <p class="price">$25 <small>per month</small></p>
+        <ul><li>Unlimited gym access</li><li>Group classes included</li><li>Billed monthly</li></ul>
+        <button class="btn" data-type="monthly">Subscribe Now</button>
+      </article>
+    </section>
+
+    <section id="status" class="panel">
+      <h2>Payment status and transaction details</h2>
+      <p id="message">No payment yet. Choose a plan to begin.</p>
+      <dl id="details"></dl>
+      <div class="lookup">
+        <input id="sessionInput" placeholder="Paste a session ID (cs_test_...)" aria-label="Session ID">
+        <button class="btn" id="checkBtn">Check status</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Your recent checkouts</h2>
+        <ul id="history" class="list"></ul>
+        <button class="link" id="clearBtn">Clear history</button>
+      </section>
+      <section class="panel">
+        <h2>Live webhook activity</h2>
+        <ul id="events" class="list"></ul>
+      </section>
+    </div>
+  </main>
+  <footer>Test mode only. Success card 4242 4242 4242 4242, declined card 4000 0000 0000 0002.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "openapi":"3.0.0",
+ "info":{"title":"FitZone Payment API","version":"1.0.0"},
+ "paths":{
+  "/api/checkout":{"post":{"summary":"Create Checkout Session",
+   "requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["type"],"properties":{"type":{"type":"string","enum":["session","monthly"]}}},"example":{"type":"session"}}}},
+   "responses":{"200":{"description":"Session id and Checkout url"},"400":{"description":"Invalid product"},"502":{"description":"Stripe error"}}}},
+  "/api/session/{id}":{"get":{"summary":"Retrieve payment status",
+   "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"},"description":"cs_test_..."}],
+   "responses":{"200":{"description":"Payment and subscription status"},"404":{"description":"Session not found"}}}},
+  "/webhook":{"post":{"summary":"Receive Stripe webhook events","description":"Stripe signature is required. A manual call from Swagger returns 400, which shows that verification works.",
+   "parameters":[{"name":"stripe-signature","in":"header","required":false,"schema":{"type":"string"}}],
+   "requestBody":{"content":{"application/json":{"schema":{"type":"object"}}}},
+   "responses":{"200":{"description":"Event received"},"400":{"description":"Invalid signature"}}}}
+ }
+}
