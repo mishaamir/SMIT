@@ -76,45 +76,45 @@ The following screenshots were supplied for this project and are included as ass
 
 **Homepage**
 
-![FitZone homepage](screenshots/01-homepage.jpg)
+![FitZone homepage](./screenshots/01-homepage.jpg)
 
 **Membership and personal training cards**
 
-![Membership and session cards](screenshots/02-membership-and-session-cards.jpg)
+![Membership and session cards](./screenshots/02-membership-and-session-cards.jpg)
 
 ### 2. Stripe Checkout and Payment Results
 
 **Stripe Checkout page**
 
-![Stripe Checkout page](screenshots/03-stripe-checkout-page.jpg)
+![Stripe Checkout page](./screenshots/03-stripe-checkout-page.jpg)
 
 **Successful payment status**
 
-![Successful payment status](screenshots/04-successful-payment-status.jpg)
+![Successful payment status](./screenshots/04-successful-payment-status.jpg)
 
 **Declined payment**
 
-![Declined payment](screenshots/05-declined-payment.jpg)
+![Declined payment](./screenshots/05-declined-payment.jpg)
 
 **Cancelled Checkout**
 
-![Cancelled Checkout](screenshots/06-cancelled-checkout.jpg)
+![Cancelled Checkout](./screenshots/06-cancelled-checkout.jpg)
 
 ### 3. Swagger API Documentation and Testing
 
 **Documented API endpoints**
 
-![Swagger API documentation](screenshots/07-swagger-api-documentation.jpg)
+![Swagger API documentation](./screenshots/07-swagger-api-documentation.jpg)
 
 **Checkout endpoint test**
 
-![Swagger checkout test](screenshots/08-swagger-checkout-test.jpg)
+![Swagger checkout test](./screenshots/08-swagger-checkout-test.jpg)
 
 **Session/payment status endpoint test**
 
-![Swagger session status test](screenshots/09-swagger-session-status-test.jpg)
+![Swagger session status test](./screenshots/09-swagger-session-status-test.jpg)
 
-
+> **Evidence still to add:** The supplied screenshots do not include Stripe CLI webhook event output or Stripe Dashboard subscription details. Add those screenshots after capturing the actual test results; no placeholder or fabricated screenshots are used.
 
 ## Security Notes
 
