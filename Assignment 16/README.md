@@ -1,169 +1,149 @@
-# Assignment 16 – Secure User Account & Password Recovery System
+# CampusFlow – Secure User Account & Password Recovery System
 
-## Project Overview
-
-This project is a secure student account management system developed using Node.js, Express.js, MongoDB, and JavaScript.
-
-It provides student registration, email verification, secure login, forgot password, and password reset functionality. The application focuses on protecting user accounts through password hashing, secure tokens, and request rate limiting.
+CampusFlow is a student account management system developed as part of my **Backend Development course at SMIT**. It provides secure student registration, email verification, login, password recovery, and student profile management, along with administrative features.
 
 ## Features
 
-- Student registration
+### Student Features
+- Student registration with email validation
 - Profile image upload using Cloudinary
-- Email validation and duplicate email prevention
-- Password hashing using bcrypt
-- Email verification using secure tokens
-- Email verification token expiry (15 minutes)
-- Login for verified student accounts
-- JWT-based authentication
-- Forgot password functionality
-- Password reset through email
-- Secure, one-time password reset tokens
-- Password reset token expiry (15 minutes)
-- Login and recovery rate limiting
-- Input validation and error handling
+- Email verification before login
+- Secure login and JWT-based authentication
+- Forgot password and password reset through email
+- View and update student profile
+- Update or remove profile image
+
+### Admin Features
+- Admin login
+- View the student list
+- Remove student accounts
+
+### Security Features
+- Password hashing with bcrypt
+- Secure, hashed email-verification and password-reset tokens
+- Time-limited, one-time verification and reset tokens
+- Login and password-recovery rate limiting
+- Input validation using Express Validator
+- Security headers using Helmet
+- Protected routes and centralized error handling
+
+## Screenshots
+
+Add the screenshots folder to the project root using these filenames:
+
+| Screen | Preview |
+|---|---|
+| Student Dashboard | ![Student Dashboard](screenshots/01-student-dashboard.png) |
+| Registration | ![Registration](screenshots/02-registration.png) |
+| Email Verification | ![Email Verification](screenshots/03-email-verification.png) |
+| Login | ![Login](screenshots/04-login.png) |
+| Forgot Password | ![Forgot Password](screenshots/05-forgot-password.png) |
+| Reset Password | ![Reset Password](screenshots/06-reset-password.png) |
+| Admin Dashboard | ![Admin Dashboard](screenshots/07-admin-dashboard.png) |
+| Student Management | ![Student Management](screenshots/08-student-management.png) |
 
 ## Technologies Used
 
-**Frontend**
-- HTML
-- CSS
-- JavaScript
-
-**Backend**
-- Node.js
-- Express.js
-
-**Database**
-- MongoDB Atlas
-- Mongoose
-
-**Libraries and Services**
-- bcrypt
-- JSON Web Token (JWT)
-- Crypto
-- Express Validator
-- Express Rate Limit
-- Helmet
-- Multer
-- Cloudinary
-- Nodemailer
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas, Mongoose
+- **Authentication & Security:** bcrypt, JSON Web Token (JWT), Node.js Crypto, Helmet, Express Rate Limit, Express Validator
+- **Image Uploads:** Multer, Cloudinary
+- **Email Service:** Nodemailer
+- **Other:** CORS
 
 ## Project Structure
 
 ```text
-Assignment 16/
-│
+CampusFlow/
 ├── config/
 ├── controllers/
 ├── middleware/
 ├── models/
 ├── routes/
 ├── public/
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── package.json
-├── package-lock.json
-├── server.js
-└── README.md
+├── seedAdmin.js
+└── server.js
 ```
+
+*The exact folder structure may vary depending on the final project files.*
 
 ## Installation and Setup
 
-### 1. Install Dependencies
+1. Clone the repository:
 
-Open the project terminal and run:
+   ```bash
+   git clone YOUR_REPOSITORY_URL
+   ```
 
-```bash
-npm install
-```
+2. Open the project folder:
 
-### 2. Configure Environment Variables
+   ```bash
+   cd CampusFlow
+   ```
 
-Create a `.env` file in the root directory and configure the following:
+3. Install dependencies:
 
-- MongoDB connection string
-- Access token secret
-- Cloudinary credentials
-- Gmail email address
-- Gmail app password
-- Server port
-- Client origin
+   ```bash
+   npm install
+   ```
 
-Refer to `.env.example` for the required variable names.
+4. Create a `.env` file in the project root and add the required environment variables. Use `.env.example` as a guide.
 
-**Important:** Never share or upload your actual `.env` file because it contains sensitive credentials.
+5. Seed the administrator account if required:
 
-### 3. Run the Application
+   ```bash
+   node seedAdmin.js
+   ```
 
-Start the development server:
+6. Start the development server:
 
-```bash
-npm run dev
-```
+   ```bash
+   npm run dev
+   ```
 
-### 4. Open the Application
+7. Open the application in your browser:
 
-Open the following URL in your browser:
+   ```text
+   http://localhost:5000
+   ```
 
-```text
-http://localhost:5000
-```
+**Important:** Never upload your actual `.env` file, passwords, API keys, database connection string, email app password, or authentication tokens to GitHub. Keep `.env` in `.gitignore`.
 
-## API Endpoints
+## Main Authentication API Endpoints
 
-Base URL:
-
-```text
-http://localhost:5000/api/auth
-```
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| POST | /register | Register a new student |
-| GET | /verify/:token | Verify student email |
-| POST | /login | Authenticate student |
-| POST | /forgot-password | Request password reset |
-| POST | /reset-password/:token | Reset password |
+| POST | `/api/auth/register` | Register a student |
+| GET | `/api/auth/verify/:token` | Verify student email |
+| POST | `/api/auth/login` | Log in |
+| POST | `/api/auth/forgot-password` | Request password reset |
+| POST | `/api/auth/reset-password/:token` | Reset password |
 
-## Security Features
-
-- Passwords are hashed using bcrypt before database storage.
-- Verification and reset tokens are generated using Node.js Crypto.
-- Only hashed tokens are stored in MongoDB.
-- Verification and reset tokens expire after 15 minutes.
-- Reset tokens can only be used once.
-- Unverified student accounts cannot log in.
-- Rate limiting protects authentication and recovery endpoints.
-- Helmet adds security-related HTTP headers.
-- Environment variables protect sensitive credentials.
-
-## Testing
-
-The application was tested for the following scenarios:
-
-1. Successful student registration.
-2. Duplicate email registration.
-3. Invalid email validation.
-4. Password length validation.
-5. Profile image upload.
-6. Email verification.
-7. Login restriction for unverified users.
-8. Successful login after verification.
-9. Forgot password request.
-10. Password reset using the email link.
-11. Expired and reused reset token rejection.
-12. Old password rejection after password reset.
-13. Successful login with the new password.
-14. Rate limiting functionality.
+Student and admin functionality is provided through the `/api/student` and `/api/admin` route groups.
 
 ## External Services
 
-- **MongoDB Atlas:** Database storage.
-- **Cloudinary:** Profile image storage.
-- **Gmail and Nodemailer:** Email verification and password recovery emails.
+- **MongoDB Atlas** – database hosting
+- **Cloudinary** – profile image storage
+- **Email service** – email verification and password recovery
 
-## Conclusion
+These services require their own credentials and environment-variable configuration.
 
-This project demonstrates secure user authentication and password recovery using modern web development technologies. It implements email verification, password hashing, token-based security, and database integration to provide a secure student account management system.
+## Learning Outcomes
+
+Through CampusFlow, I gained practical experience with:
+- Building REST APIs using Node.js and Express.js
+- Connecting an application to MongoDB using Mongoose
+- Implementing authentication and authorization
+- Hashing passwords and handling secure tokens
+- Sending verification and password-reset emails
+- Uploading and managing images with Cloudinary
+- Applying validation, rate limiting, and security middleware
+
+## Acknowledgement
+
+Developed as part of the **Backend Development course at SMIT**.
