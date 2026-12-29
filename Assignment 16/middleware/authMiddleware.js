@@ -19,7 +19,9 @@ function authenticateToken(req, res, next) {
 
         req.user = { id: payload.userId, role: payload.role };
         next();
-    } catch (error) {
+    } 
+    
+    catch (error) {
         return res.status(401).json({ message: "Invalid or expired token" });
     }
 }

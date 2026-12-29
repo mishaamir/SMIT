@@ -279,7 +279,7 @@ function signOut(showMessage = true) {
 }
 $("logoutBtn").addEventListener("click", () => signOut());
 
-/* ================= Rendering ================= */
+/* Rendering */
 function setAvatar(element, student) {
   const imageUrl = student.profileImage;
   element.textContent = initials(student.name);
@@ -377,7 +377,7 @@ async function openApp() {
   startSessionTimer();
 }
 
-/* ================= Navigation ================= */
+/* Navigation */
 const viewLabels = { overview: "Overview", profile: "My profile", students: "Students" };
 
 function showView(viewName) {
@@ -413,7 +413,7 @@ document.addEventListener("click", event => {
   if (goButton.dataset.after === "photo") $("profileImageInput").click();
 });
 
-/* ================= Profile photo ================= */
+/* Profile photo */
 function resetPendingUpload() {
   pendingFile = null;
   $("previewBox").classList.add("hidden");
